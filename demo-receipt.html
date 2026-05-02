@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Receipt Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Courier New", monospace;
+      background: #f5f5f5;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      max-width: 1000px;
+    }
+
+    .receipt-showcase {
+      flex: 1;
+    }
+
+    .controls {
+      flex: 1;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .receipt {
+      background: white;
+      width: 320px;
+      padding: 20px;
+      border: 2px dashed #ccc;
+      margin: 0 auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .receipt::before {
+      content: "DEMO RECEIPT";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      color: #999;
+      background: #ffeb3b;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .store-name {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .store-address {
+      font-size: 11px;
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .receipt-meta {
+      font-size: 11px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .receipt-meta span {
+      display: block;
+    }
+
+    .items {
+      border-bottom: 1px solid #000;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .item-name {
+      flex: 1;
+      word-wrap: break-word;
+    }
+
+    .item-price {
+      text-align: right;
+      min-width: 50px;
+    }
+
+    .totals {
+      margin-bottom: 15px;
+    }
+
+    .subtotal,
+    .tax,
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .total {
+      border-top: 2px solid #000;
+      padding-top: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .receipt-footer {
+      text-align: center;
+      font-size: 10px;
+      margin-top: 15px;
+      color: #666;
+    }
+
+    .download-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .download-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .note {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .sample-item {
+      background: #f3f4f6;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #e5e7eb;
+    }
+
+    .sample-item:hover {
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="receipt-showcase">
+      <div class="receipt" id="receipt">
+        <div class="receipt-header">
+          <div class="store-name">TECH STORE CO.</div>
+          <div class="store-address">
+            123 Main Street<br />
+            City, ST 12345<br />
+            (555) 123-4567
+          </div>
+        </div>
+
+        <div class="receipt-meta">
+          <span>Transaction ID: <strong>T-2024001523</strong></span>
+          <span id="receipt-date">Date: 2024-03-15</span>
+          <span>Time: 14:35:22</span>
+          <span>Cashier: SARAH</span>
+        </div>
+
+        <div class="items">
+          <div class="item">
+            <div class="item-name">Laptop Computer 15"</div>
+            <div class="item-price">$899.99</div>
+          </div>
+          <div class="item">
+            <div class="item-name">USB-C Cable (2m)</div>
+            <div class="item-price">$12.99</div>
+          </div>
+          <div class="item">
+            <div class="item-name">Wireless Mouse</div>
+            <div class="item-price">$29.99</div>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="subtotal">
+            <span>Subtotal</span>
+            <span>$942.97</span>
+          </div>
+          <div class="tax">
+            <span>Tax (8.5%)</span>
+            <span>$80.15</span>
+          </div>
+          <div class="total">
+            <span>TOTAL</span>
+            <span>$1,023.12</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <div>Thank you for your purchase!</div>
+          <div style="margin-top: 10px;">Warranty: 12 months from date of purchase</div>
+          <div style="font-size: 9px; margin-top: 10px;">
+            This is a demo receipt for testing purposes only
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <h1>Demo Receipt Generator</h1>
+
+      <label>Receipt Date:</label>
+      <input type="date" id="date-input" />
+
+      <label>Store Name:</label>
+      <input type="text" id="store-name" value="TECH STORE CO." />
+
+      <label>Item Description (for header):</label>
+      <input
+        type="text"
+        id="item-desc"
+        value="Laptop Computer 15&quot;"
+        placeholder="What item are you saving warranty for?"
+      />
+
+      <button class="download-btn" onclick="downloadReceipt()">Download as PNG</button>
+
+      <div class="note">
+        <strong>ℹ️ How to use:</strong> Download this demo receipt and upload it to test the
+        receipt preview feature in the main app. The receipt is clearly marked as "DEMO".
+      </div>
+
+      <div style="margin-top: 20px;">
+        <strong>Quick samples:</strong>
+        <div class="sample-item" onclick="loadSample('Smartphone iPhone 15 Pro')">📱 Smartphone</div>
+        <div class="sample-item" onclick="loadSample('Tablet iPad Pro 12.9')">📱 Tablet</div>
+        <div class="sample-item" onclick="loadSample('Camera Canon EOS R5')">📷 Camera</div>
+        <div class="sample-item" onclick="loadSample('Air Conditioner LG 1.5 Ton')">❄️ AC Unit</div>
+        <div class="sample-item" onclick="loadSample('Kitchen Refrigerator 600L')">🧊 Refrigerator</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setCurrentDate() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      document.getElementById("date-input").value = `${year}-${month}-${day}`;
+      updateDate();
+    }
+
+    function updateDate() {
+      const dateInput = document.getElementById("date-input").value;
+      if (dateInput) {
+        const date = new Date(dateInput);
+        const formatted = date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        });
+        document.getElementById("receipt-date").textContent = `Date: ${formatted}`;
+      }
+    }
+
+    function loadSample(itemName) {
+      document.getElementById("item-desc").value = itemName;
+      updateReceiptItem();
+    }
+
+    function updateReceiptItem() {
+      const itemDesc = document.getElementById("item-desc").value;
+      const firstItemName = document.querySelector(".item-name");
+      if (firstItemName) {
+        firstItemName.textContent = itemDesc;
+      }
+    }
+
+    async function downloadReceipt() {
+      const receipt = document.getElementById("receipt");
+      const canvas = await html2canvas(receipt);
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = "demo-receipt.png";
+      link.click();
+    }
+
+    document.getElementById("date-input").addEventListener("change", updateDate);
+    document.getElementById("store-name").addEventListener("input", (e) => {
+      document.querySelector(".store-name").textContent = e.target.value;
+    });
+    document.getElementById("item-desc").addEventListener("input", updateReceiptItem);
+
+    // Fallback: Simple screenshot instructions if html2canvas fails
+    window.downloadReceipt = function () {
+      alert(
+        "To download the receipt:\n\n1. Press Ctrl+Shift+S (or right-click > Inspect > Use print CSS)\n2. Or use a screenshot tool\n3. Then upload the image to test the app!\n\nAlternatively, you can use the Receipt Image field in the main app to upload images directly from your device."
+      );
+    };
+
+    setCurrentDate();
+  </script>
+</body>
+</html>

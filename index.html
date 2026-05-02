@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Inventory & Warranty Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script async src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Home Inventory & Warranty Tracker</h1>
+      <p>Track gadget purchases and warranty expiry so you never lose paper receipts again.</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>Add New Item</h2>
+      <form id="item-form">
+        <div class="form-grid">
+          <label>
+            Item name
+            <input type="text" id="item-name" placeholder="Laptop, Phone, Camera" required />
+          </label>
+          <label>
+            Category
+            <input type="text" id="item-category" placeholder="Electronics, Kitchen, Furniture" required />
+          </label>
+          <label>
+            Purchase date
+            <input type="date" id="purchase-date" required />
+          </label>
+          <label>
+            Warranty period (months)
+            <input type="number" id="warranty-months" min="1" value="12" required />
+          </label>
+          <label>
+            Price
+            <input type="number" id="item-price" min="0" step="0.01" placeholder="299.99" required />
+          </label>
+          <label>
+            Currency
+            <select id="item-currency" required>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="INR">INR</option>
+              <option value="JPY">JPY</option>
+            </select>
+          </label>
+          <label>
+            Receipt link
+            <input type="url" id="receipt-link" placeholder="https://drive.google.com/..." />
+          </label>
+          <label>
+            Receipt image
+            <input type="file" id="receipt-file" accept="image/*" />
+          </label>
+          <div id="ocr-status" class="ocr-status" hidden>
+            <span id="ocr-message"></span>
+          </div>
+        </div>
+        <div class="preview-row" id="receipt-preview-row" hidden>
+          <span>Receipt preview:</span>
+          <img id="receipt-preview" alt="Receipt preview" />
+        </div>
+        <button type="submit">Add item</button>
+        <div id="form-error" class="form-error" hidden></div>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-header table-controls">
+        <div>
+          <h2>Inventory</h2>
+          <p class="note">Total inventory value: <strong id="total-value">$0.00</strong></p>
+        </div>
+        <div class="control-group">
+          <label>
+            Search
+            <input type="search" id="search-query" placeholder="Search items or categories" />
+          </label>
+          <label>
+            Filter
+            <select id="filter-mode">
+              <option value="all">All items</option>
+              <option value="expiring">Expiring soon</option>
+            </select>
+          </label>
+          <button id="sample-data" class="secondary-button">Load Samples</button>
+          <button id="backup-data" class="secondary-button">Backup CSV</button>
+          <button id="remove-expired" class="secondary-button">Remove expired</button>
+          <button id="clear-storage" class="secondary-button">Clear all</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Purchase date</th>
+              <th>Warranty</th>
+              <th>Expires</th>
+              <th>Remaining</th>
+              <th>Price</th>
+              <th>Receipt</th>
+              <th>Status</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="item-list"></tbody>
+        </table>
+      </div>
+      <p class="note"><span class="badge badge-warning">Warning</span> Items highlighted in orange expire in less than 30 days.</p>
+    </section>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
